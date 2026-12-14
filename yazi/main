@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+source "$REPO_PATH/lib.sh"
+needs rich-cli
+
+say "Installing yazi"
+
+curl -fsSL https://yazi-rs.github.io/builds/yazi-keyring.gpg | sudo tee /usr/share/keyrings/yazi-keyring.gpg >/dev/null
+echo 'deb [signed-by=/usr/share/keyrings/yazi-keyring.gpg] https://yazi-rs.github.io/builds/ stable main' | sudo tee /etc/apt/sources.list.d/yazi.list >/dev/null
+sudo apt update && sudo apt install yazi
+
+ya pkg list | grep -q "smart-enter" || ya pkg add yazi-rs/plugins:smart-enter
+ya pkg list | grep -q "rich-preview" || ya pkg add AnirudhG07/rich-preview
+ya pkg list | grep -q "piper" || ya pkg add yazi-rs/plugins:piper
+
+cp ./config/yazi.toml ~/.config/yazi/yazi.toml
+cp ./config/keymap.toml ~/.config/yazi/keymap.toml

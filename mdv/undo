@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+source "$REPO_PATH/lib.sh"
+
+say "uninstalling mdv"
+
+sudo apt remove mdv
+
+rm -rf "$(which mdv)"

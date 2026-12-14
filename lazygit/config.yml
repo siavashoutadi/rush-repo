@@ -1,0 +1,3 @@
+git:
+  diffRenderers:
+    - command: GIT_CONFIG_PARAMETERS="'delta.side-by-side=false' 'delta.line-numbers=false'" delta --{{colorScheme}} --paging=never

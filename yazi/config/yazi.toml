@@ -1,0 +1,35 @@
+[opener]
+edit = [{ run = "tode %s", block = true, desc = "Tode" }]
+
+media = [{ run = "mpv %s", orphan = true, desc = "MPV" }]
+
+browser = [
+    { run = "terminal-browser %s", block = true, desc = "Terminal Browser" },
+]
+
+leaf = [{ run = "leaf %s", block = true, desc = "Leaf" }]
+
+[open]
+prepend_rules = [
+    # Specific file extensions (put these first so they take priority)
+    { url = "*.md", use = ["leaf", "edit"] },
+    { url = "*.html", use = ["browser", "edit"] },
+
+    # General MIME types
+    { mime = "video/*", use = "media" },
+    { mime = "audio/*", use = "media" },
+    { mime = "text/*", use = "edit" },
+]
+
+[mgr]
+# [parent, current, preview] — setting a value to 0 hides that column
+ratio = [0, 1, 1]
+
+[plugin]
+prepend_previewers = [
+    { url = "*.csv", run = "rich-preview" },                       # for csv files
+    { url = "*.md", run = 'piper -- leaf --inline ansi:$w "$1"' }, # for markdown (.md) files
+    { url = "*.rst", run = "rich-preview" },                       # for restructured text (.rst) files
+    { url = "*.ipynb", run = "rich-preview" },                     # for jupyter notebooks (.ipynb)
+    { url = "*.json", run = "rich-preview" },                      # for json (.json) files
+]
